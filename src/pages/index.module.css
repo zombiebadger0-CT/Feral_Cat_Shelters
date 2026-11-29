@@ -2,32 +2,35 @@
   /* Shown while the photo loads, and keeps the text readable if it doesn't */
   background-color: var(--shelter-navy);
   background-size: cover;
-  background-position: center 40%;
-  min-height: 480px;
+  /* Show a little more of the top of the photo so the cat sits below the title */
+  background-position: center 35%;
+  /* Grows on wide screens so the whole cat face stays in view */
+  min-height: max(560px, 36vw);
   display: flex;
 }
 
 .heroOverlay {
   flex: 1;
   display: flex;
-  align-items: flex-end;
-  padding: 3rem 0;
-  /* Shelter Navy gradient so the title stays readable over the snow.
-     Kept dark behind the text to meet WCAG AA color contrast. */
-  background: linear-gradient(
-    to top,
-    rgba(36, 51, 77, 0.92) 0%,
-    rgba(36, 51, 77, 0.8) 28%,
-    rgba(36, 51, 77, 0.3) 50%,
-    rgba(36, 51, 77, 0) 80%
-  );
+  align-items: flex-start;
+  padding: 2rem 0;
+}
+
+/* Title panel in the upper left. The photo behind it is bright snow, so the
+   panel is nearly solid Shelter Navy. Even over pure white, both text colors
+   pass WCAG AA contrast: Snowfall about 8.5:1, Winter Sky about 5:1. */
+.heroText {
+  display: inline-block;
+  max-width: 46rem;
+  padding: 1rem 1.5rem;
+  background: rgba(36, 51, 77, 0.9);
+  border-radius: 8px;
 }
 
 .heroTitle {
   color: var(--snowfall);
-  font-size: 3rem;
+  font-size: 2.75rem;
   margin-bottom: 0.5rem;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
 .heroSubtitle {
@@ -95,5 +98,27 @@
   }
   .card {
     margin-bottom: 1rem;
+  }
+}
+
+/* Phones and small tablets: there's no room for the title beside the cat, so
+   show the whole photo first and put the title in a solid navy band under it. */
+@media screen and (max-width: 768px) {
+  .hero {
+    min-height: 0;
+    flex-direction: column;
+    /* The photo is 4:3, so 75% top padding leaves room for all of it */
+    padding-top: 75%;
+    background-size: 100% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+  }
+  .heroOverlay {
+    padding: 1.25rem 0;
+    background: var(--shelter-navy);
+  }
+  .heroText {
+    padding: 0;
+    background: none;
   }
 }

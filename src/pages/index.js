@@ -14,10 +14,12 @@ function HomepageHeader() {
       style={{backgroundImage: `url(${heroImage})`}}>
       <div className={styles.heroOverlay}>
         <div className="container">
-          <Heading as="h1" className={styles.heroTitle}>
-            {siteConfig.title}
-          </Heading>
-          <p className={styles.heroSubtitle}>{siteConfig.tagline}</p>
+          <div className={styles.heroText}>
+            <Heading as="h1" className={styles.heroTitle}>
+              {siteConfig.title}
+            </Heading>
+            <p className={styles.heroSubtitle}>{siteConfig.tagline}</p>
+          </div>
         </div>
       </div>
     </header>

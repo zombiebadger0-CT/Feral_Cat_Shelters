@@ -7,6 +7,14 @@ const config = {
   tagline: 'Free winter shelters for the feral community cats of Connecticut.',
   favicon: 'img/favicon.ico',
 
+  // Icon used when someone saves the site to a phone's home screen.
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: {rel: 'apple-touch-icon', href: '/img/apple-touch-icon.png'},
+    },
+  ],
+
   future: {
     v4: true,
   },
@@ -81,7 +89,8 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      image: 'img/hero-shelter.jpg',
+      // Picture shown in link previews (Facebook, texts, and so on).
+      image: 'img/social-card.jpg',
       colorMode: {
         defaultMode: 'light',
         disableSwitch: true,
@@ -89,6 +98,9 @@ const config = {
       },
       navbar: {
         title: 'Connecticut Cat Shelters',
+        // No alt text: the site name is right next to it, so screen readers
+        // would otherwise read the name twice.
+        logo: {src: 'img/logo.png', width: 32, height: 32},
         items: [
           {to: '/request-a-shelter', label: 'Request', position: 'left'},
           {to: '/donate-materials', label: 'Donate', position: 'left'},
