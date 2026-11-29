@@ -1,48 +1,75 @@
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import ContactOptions, {LinkButton} from '@site/src/components/ContactOptions';
+import {LinkButton, CopyableEmail} from '@site/src/components/ContactOptions';
 import styles from './request-a-shelter.module.css';
+
+const SUBJECT = 'Materials donation';
 
 export default function DonateMaterials() {
   const {siteConfig} = useDocusaurusContext();
   const wishlistUrl = siteConfig.customFields?.amazonWishlistUrl;
+  const hub = siteConfig.customFields?.donationHub ?? {};
+  const emailHref =
+    hub.email && `mailto:${hub.email}?subject=${encodeURIComponent(SUBJECT)}`;
 
   return (
     <Layout
       title="Donate Materials"
-      description="Donate storage totes, foam insulation, straw, and other materials for feral cat shelters in Central CT.">
+      description="Donate storage totes, coolers, foam insulation, and other materials for feral cat shelters in Central CT.">
       <main className={styles.page}>
         <div className="container">
           <div className={styles.wrapper}>
             <Heading as="h1">Donate Materials</Heading>
             <p className={styles.lead}>
-              Our shelters are built from everyday materials like storage
-              totes, foam insulation boards, and straw. Have some to donate?
-              Send us a message and we’ll arrange a pickup or drop-off.
+              Our shelters are built from everyday upcycled materials like
+              storage totes, coolers, and foam insulation boards. Have some to
+              donate? Send us a message and we’ll arrange a pickup or drop-off.
+            </p>
+            <p className={styles.lead}>
+              Or consider our{' '}
+              {wishlistUrl ? (
+                <a href={wishlistUrl} target="_blank" rel="noopener noreferrer">
+                  Amazon wishlist
+                </a>
+              ) : (
+                'Amazon wishlist'
+              )}{' '}
+              to help with consumables like duct tape, pens, and Tractor Supply
+              gift cards for straw.
             </p>
 
             <section className={styles.card}>
-              <Heading as="h2">Please include</Heading>
+              <Heading as="h2">Contact us with donations</Heading>
+              <p className={styles.subhead}>Please include in your email:</p>
               <ul>
-                <li>Your name and town</li>
                 <li>What materials you have to donate</li>
-                <li>A photo or two, if you can</li>
+                <li>Your location</li>
+                <li>
+                  If you can drop off in Glastonbury (near Rte 2 x Rte 3) or
+                  want to arrange a pickup
+                </li>
+                <li>A photo or two of the items if possible</li>
               </ul>
+              <div className={styles.cardAction}>
+                <LinkButton
+                  label={`Email our ${hub.town ?? 'Glastonbury'} hub`}
+                  href={emailHref}
+                />
+                {hub.email && <CopyableEmail email={hub.email} />}
+              </div>
             </section>
 
             <section className={styles.card}>
-              <Heading as="h2">Send us a message</Heading>
-              <ContactOptions subject="Materials donation" />
-            </section>
-
-            <section className={styles.card}>
-              <Heading as="h2">Prefer to buy new?</Heading>
+              <Heading as="h2">Donate from our Amazon Wishlist</Heading>
               <p>
-                Our wish list has the supplies we use most, shipped straight
-                to us.
+                Our wishlist has the supplies we use most, like duct tape and
+                pens, or buy a Tractor Supply gift card to give out with
+                shelters so recipients can buy fresh straw bedding.
               </p>
-              <LinkButton label="View our Amazon wish list" href={wishlistUrl} />
+              <div className={styles.cardAction}>
+                <LinkButton label="View Amazon Wishlist" href={wishlistUrl} />
+              </div>
             </section>
           </div>
         </div>
