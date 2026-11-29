@@ -81,7 +81,7 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      image: 'img/hero-shelter.png',
+      image: 'img/hero-shelter.jpg',
       colorMode: {
         defaultMode: 'light',
         disableSwitch: true,
