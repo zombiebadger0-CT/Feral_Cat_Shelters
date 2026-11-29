@@ -72,3 +72,11 @@ h6 {
   --ifm-footer-background-color: var(--shelter-navy);
   border-top: 3px solid var(--winter-sky);
 }
+
+/* Links inside sentences and lists are underlined, so they can be told
+   apart from the surrounding text without relying on color (WCAG 1.4.1). */
+main p a,
+main li a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}

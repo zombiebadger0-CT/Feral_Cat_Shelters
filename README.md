@@ -1,4 +1,4 @@
-# Feral Cat Shelters Central CT
+# Connecticut Cat Shelters
 
 A page to help distribute feral cat shelters in CT. Built with [Docusaurus](https://docusaurus.io/) and hosted on GitHub Pages.
 
@@ -47,7 +47,7 @@ npm run lint:style      # style; needs Vale installed (https://vale.sh/docs/inst
 If cspell flags a word that is spelled correctly (a town name, for example), add it to `.github/project-words.txt`, one word per line.
 For Vale, add accepted terms to `.vale/styles/config/vocabularies/Project/accept.txt`.
 
-## Colors (Winter Shelter palette)
+## Color palette
 
 | Name | Hex | Use |
 |---|---|---|

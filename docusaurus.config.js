@@ -3,9 +3,17 @@ import {themes as prismThemes} from 'prism-react-renderer';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'Feral Cat Shelters Central CT',
-  tagline: 'Warm, dry winter shelters for the community cats of Central Connecticut',
+  title: 'Connecticut Cat Shelters',
+  tagline: 'Free winter shelters for the feral community cats of Connecticut.',
   favicon: 'img/favicon.ico',
+
+  // Icon used when someone saves the site to a phone's home screen.
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: {rel: 'apple-touch-icon', href: '/img/apple-touch-icon.png'},
+    },
+  ],
 
   future: {
     v4: true,
@@ -45,9 +53,9 @@ const config = {
     // Don't add volunteers' names here: this file is public on GitHub.
     hubs: [
       {
-        town: 'Bristol',
+        town: 'Terryville',
         serves: [],
-        email: '', // bristol@ctcatshelters.org — turn on when ready for requests
+        email: '', // terryville@ctcatshelters.org — turn on when ready for requests
       },
       {
         town: 'Glastonbury',
@@ -81,19 +89,27 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      image: 'img/hero-shelter.jpg',
+      // Picture shown in link previews (Facebook, texts, and so on).
+      image: 'img/social-card.jpg',
       colorMode: {
         defaultMode: 'light',
         disableSwitch: true,
         respectPrefersColorScheme: false,
       },
       navbar: {
-        title: 'Feral Cat Shelters Central CT',
-        items: [{to: '/', label: 'Home', position: 'left'}],
+        title: 'Connecticut Cat Shelters',
+        // No alt text: the site name is right next to it, so screen readers
+        // would otherwise read the name twice.
+        logo: {src: 'img/logo.png', width: 32, height: 32},
+        items: [
+          {to: '/request-a-shelter', label: 'Request Shelters', position: 'right'},
+          {to: '/donate-materials', label: 'Donate Materials', position: 'right'},
+          {to: '/instructions', label: 'Download Instructions', position: 'right'},
+        ],
       },
       footer: {
         style: 'dark',
-        copyright: `© ${new Date().getFullYear()} Feral Cat Shelters Central CT`,
+        copyright: `© ${new Date().getFullYear()} Connecticut Cat Shelters`,
       },
       prism: {
         theme: prismThemes.github,

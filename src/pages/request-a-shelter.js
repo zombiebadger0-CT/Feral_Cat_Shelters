@@ -29,12 +29,12 @@ export default function RequestAShelter() {
 
   return (
     <Layout
-      title="Request a Shelter"
-      description="Request a free winter shelter for the outdoor cats you care for in Central CT. Find your nearest pickup hub.">
+      title="Request a shelter"
+      description="Request a free winter shelter for the outdoor cats you care for in Connecticut. Find your nearest pickup hub.">
       <main className={styles.page}>
         <div className="container">
           <div className={styles.wrapper}>
-            <Heading as="h1">Request a Shelter</Heading>
+            <Heading as="h1">Request a shelter</Heading>
             <p className={styles.lead}>
               Caring for a colony or a single outdoor cat? Shelters are handed
               out by local volunteers at pickup hubs. Message your nearest hub
