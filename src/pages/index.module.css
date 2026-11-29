@@ -1,4 +1,6 @@
 .hero {
+  /* Shown while the photo loads, and keeps the text readable if it doesn't */
+  background-color: var(--shelter-navy);
   background-size: cover;
   background-position: center 40%;
   min-height: 480px;
@@ -10,12 +12,14 @@
   display: flex;
   align-items: flex-end;
   padding: 3rem 0;
-  /* Shelter Navy gradient so the title stays readable over the snow */
+  /* Shelter Navy gradient so the title stays readable over the snow.
+     Kept dark behind the text to meet WCAG AA color contrast. */
   background: linear-gradient(
     to top,
-    rgba(36, 51, 77, 0.85) 0%,
-    rgba(36, 51, 77, 0.35) 55%,
-    rgba(36, 51, 77, 0) 100%
+    rgba(36, 51, 77, 0.92) 0%,
+    rgba(36, 51, 77, 0.8) 28%,
+    rgba(36, 51, 77, 0.3) 50%,
+    rgba(36, 51, 77, 0) 80%
   );
 }
 

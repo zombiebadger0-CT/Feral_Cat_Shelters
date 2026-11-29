@@ -1,0 +1,35 @@
+# Checks that the pull request title follows Conventional Commits,
+# for example "docs: add Glastonbury hub email" or "fix: correct donate link".
+# The repo squash-merges, so the title becomes the commit message on main.
+# Spec: https://www.conventionalcommits.org/
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  conventional-title:
+    name: Conventional Commits title
+    runs-on: ubuntu-latest
+    steps:
+      - uses: amannn/action-semantic-pull-request@v6.1.4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            docs
+            style
+            refactor
+            perf
+            test
+            build
+            ci
+            chore
+            revert
+          requireScope: false

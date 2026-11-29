@@ -7,7 +7,7 @@ import styles from './index.module.css';
 
 function HomepageHeader() {
   const {siteConfig} = useDocusaurusContext();
-  const heroImage = useBaseUrl('/img/hero-shelter.png');
+  const heroImage = useBaseUrl('/img/hero-shelter.jpg');
   return (
     <header
       className={styles.hero}
