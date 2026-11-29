@@ -2,40 +2,43 @@
   /* Shown while the photo loads, and keeps the text readable if it doesn't */
   background-color: var(--shelter-navy);
   background-size: cover;
-  /* Show a little more of the top of the photo so the cat sits below the title */
   background-position: center 35%;
   /* Grows on wide screens so the whole cat face stays in view */
   min-height: max(560px, 36vw);
   display: flex;
 }
 
+/* Puts the title panel in the lower-left corner of the photo. It's pinned to
+   the photo's edge (not the centered page column) so it stays clear of the
+   cat, which sits a little left of center. */
 .heroOverlay {
   flex: 1;
   display: flex;
-  align-items: flex-start;
-  padding: 2rem 0;
+  align-items: flex-end;
+  padding: 2rem;
 }
 
-/* Title panel in the upper left. The photo behind it is bright snow, so the
-   panel is nearly solid Shelter Navy. Even over pure white, both text colors
-   pass WCAG AA contrast: Snowfall about 8.5:1, Winter Sky about 5:1. */
+/* Title panel. The photo behind it is bright snow, so the panel is nearly
+   solid Shelter Navy. Even over pure white, both text colors pass WCAG AA
+   contrast: Snowfall about 8.6:1, Winter Sky about 5.1:1. Kept narrow so it
+   doesn't reach the cat's face. */
 .heroText {
-  display: inline-block;
-  max-width: 46rem;
-  padding: 1rem 1.5rem;
+  max-width: 24rem;
+  padding: 1.25rem 1.5rem;
   background: rgba(36, 51, 77, 0.9);
   border-radius: 8px;
 }
 
 .heroTitle {
   color: var(--snowfall);
-  font-size: 2.75rem;
+  font-size: 2.5rem;
+  line-height: 1.15;
   margin-bottom: 0.5rem;
 }
 
 .heroSubtitle {
   color: var(--winter-sky);
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   margin: 0;
 }
 
@@ -87,23 +90,14 @@
 }
 
 @media screen and (max-width: 996px) {
-  .hero {
-    min-height: 360px;
-  }
-  .heroTitle {
-    font-size: 2rem;
-  }
-  .heroSubtitle {
-    font-size: 1.1rem;
-  }
   .card {
     margin-bottom: 1rem;
   }
 }
 
-/* Phones and small tablets: there's no room for the title beside the cat, so
-   show the whole photo first and put the title in a solid navy band under it. */
-@media screen and (max-width: 768px) {
+/* Narrower screens: there's no room for the panel beside the cat, so show
+   the whole photo first and put the title in a solid navy band under it. */
+@media screen and (max-width: 1099px) {
   .hero {
     min-height: 0;
     flex-direction: column;
@@ -114,11 +108,18 @@
     background-repeat: no-repeat;
   }
   .heroOverlay {
-    padding: 1.25rem 0;
+    padding: 1.25rem var(--ifm-spacing-horizontal);
     background: var(--shelter-navy);
   }
   .heroText {
+    max-width: none;
     padding: 0;
     background: none;
+  }
+  .heroTitle {
+    font-size: 2rem;
+  }
+  .heroSubtitle {
+    font-size: 1.1rem;
   }
 }
