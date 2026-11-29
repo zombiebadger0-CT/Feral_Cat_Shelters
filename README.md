@@ -5,7 +5,7 @@ A page to help distribute feral cat shelters in CT. Built with [Docusaurus](http
 ## Local development
 
 ```bash
-npm install
+npm install      # needs Node.js 24 or later
 npm start        # dev server at http://localhost:3000/
 npm run build    # production build into ./build
 npm run serve    # preview the production build
@@ -27,6 +27,10 @@ Every pull request into `main` runs these checks. They must pass before the pull
 | Spelling (cspell) | Checks spelling in `src/`, `README.md`, and `docusaurus.config.js`. | `.github/workflows/pr-checks.yml` |
 | Style (Vale) | Checks the built pages and README against the Google developer documentation style guide. Only errors fail the check, but warnings and suggestions show in the log too. | `.github/workflows/pr-checks.yml` |
 | Links (lychee) | Checks that every link in the built site works. Also runs every Monday to catch links that other sites broke. | `.github/workflows/pr-checks.yml` |
+| Accessibility (pa11y) | Tests every page against WCAG 2 level AA, for example color contrast, image alt text, and button labels. Settings are in `.pa11yci.json`. | `.github/workflows/pr-checks.yml` |
+| Image sizes | Fails if any image in `static/` or `src/` is over 500 KB. Save photos as JPEG or WebP, not PNG. | `.github/workflows/pr-checks.yml` |
+
+Dependabot (`.github/dependabot.yml`) opens pull requests every week to update npm packages and GitHub Actions. They go through the same checks.
 
 Pull requests are squash-merged, so the PR title becomes the commit message on `main`.
 

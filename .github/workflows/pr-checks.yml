@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NODE_VERSION: 20
+  NODE_VERSION: 24
   VALE_VERSION: 3.29.0
 
 jobs:
@@ -100,3 +100,57 @@ jobs:
             --exclude '^https?://(www\.)?ctcatshelters\.org'
             'build/**/*.html'
             README.md
+
+  accessibility:
+    name: Accessibility (pa11y)
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      # Use the Chrome already installed on GitHub's runner instead of downloading one.
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: build
+      - name: Start the site on a local web server
+        run: |
+          npm run serve -- --port 3000 --no-open > /dev/null 2>&1 &
+          npx --yes wait-on@9 --timeout 60000 http://localhost:3000/
+      # Tests every page in the sitemap against WCAG 2 level AA (axe and HTML_CodeSniffer rules).
+      # Settings are in .pa11yci.json.
+      - name: Run pa11y-ci
+        run: >-
+          npx --yes pa11y-ci@5
+          --sitemap http://localhost:3000/sitemap.xml
+          --sitemap-find https://ctcatshelters.org
+          --sitemap-replace http://localhost:3000
+
+  images:
+    name: Image sizes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Large images make the site slow on phones. Fails if any image is over the limit.
+      - name: Check that no image is over 500 KB
+        run: |
+          limit_kb=500
+          too_big=$(find static src -type f \
+            \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.gif' \
+               -o -iname '*.webp' -o -iname '*.avif' -o -iname '*.svg' \) \
+            -size +${limit_kb}k)
+          if [ -n "$too_big" ]; then
+            echo "These images are over ${limit_kb} KB. Resize or compress them (for example, save photos as JPEG or WebP):"
+            for f in $too_big; do
+              echo "::error file=$f::$f is $(( $(stat -c %s "$f") / 1024 )) KB (limit ${limit_kb} KB)"
+            done
+            exit 1
+          fi
+          echo "All images are ${limit_kb} KB or smaller."
