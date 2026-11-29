@@ -1,11 +1,11 @@
-# Feral Cat Shelters Central CT
+# Connecticut Cat Shelters
 
 A page to help distribute feral cat shelters in CT. Built with [Docusaurus](https://docusaurus.io/) and hosted on GitHub Pages.
 
 ## Local development
 
 ```bash
-npm install
+npm install      # needs Node.js 24 or later
 npm start        # dev server at http://localhost:3000/
 npm run build    # production build into ./build
 npm run serve    # preview the production build
@@ -16,7 +16,38 @@ npm run serve    # preview the production build
 Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages.
 In the repo settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
 
-## Colors (Winter Shelter palette)
+## Pull request checks
+
+Every pull request into `main` runs these checks. They must pass before the pull request can merge.
+
+| Check | What it does | Workflow |
+|---|---|---|
+| Conventional Commits title | The PR title must look like `type: description`, for example `docs: add Glastonbury hub email`. Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`. | `.github/workflows/pr-title.yml` |
+| Build site | Builds the site. Fails on broken links between pages. | `.github/workflows/pr-checks.yml` |
+| Spelling (cspell) | Checks spelling in `src/`, `README.md`, and `docusaurus.config.js`. | `.github/workflows/pr-checks.yml` |
+| Style (Vale) | Checks the built pages and README against the Google developer documentation style guide. Only errors fail the check, but warnings and suggestions show in the log too. | `.github/workflows/pr-checks.yml` |
+| Links (lychee) | Checks that every link in the built site works. Also runs every Monday to catch links that other sites broke. | `.github/workflows/pr-checks.yml` |
+| Accessibility (pa11y) | Tests every page against WCAG 2 level AA, for example color contrast, image alt text, and button labels. Settings are in `.pa11yci.json`. | `.github/workflows/pr-checks.yml` |
+| Image sizes | Fails if any image in `static/` or `src/` is over 500 KB. Save photos as JPEG or WebP, not PNG. | `.github/workflows/pr-checks.yml` |
+
+Dependabot (`.github/dependabot.yml`) opens pull requests every week to update npm packages and GitHub Actions. They go through the same checks.
+
+Pull requests are squash-merged, so the PR title becomes the commit message on `main`.
+
+### Run the checks on your computer
+
+```bash
+npm run lint:spelling   # spelling
+npm run build           # build, and check links between pages
+npm run lint:style      # style; needs Vale installed (https://vale.sh/docs/install), then run `vale sync` once
+```
+
+### Fix a spelling failure
+
+If cspell flags a word that is spelled correctly (a town name, for example), add it to `.github/project-words.txt`, one word per line.
+For Vale, add accepted terms to `.vale/styles/config/vocabularies/Project/accept.txt`.
+
+## Color palette
 
 | Name | Hex | Use |
 |---|---|---|

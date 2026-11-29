@@ -15,12 +15,12 @@ export default function DonateMaterials() {
 
   return (
     <Layout
-      title="Donate Materials"
-      description="Donate storage totes, coolers, foam insulation, and other materials for feral cat shelters in Central CT.">
+      title="Donate materials"
+      description="Donate storage totes, coolers, foam insulation, and other materials for feral cat shelters in Connecticut.">
       <main className={styles.page}>
         <div className="container">
           <div className={styles.wrapper}>
-            <Heading as="h1">Donate Materials</Heading>
+            <Heading as="h1">Donate materials</Heading>
             <p className={styles.lead}>
               Our shelters are built from everyday upcycled materials like
               storage totes, coolers, and foam insulation boards. Have some to
