@@ -78,7 +78,8 @@ export function CopyableEmail({email}) {
 
   return (
     <p className={styles.email}>
-      <span>{email}</span>
+      {/* <code> keeps Vale from flagging the lowercase town name in the address. */}
+      <code className={styles.emailText}>{email}</code>
       <button
         type="button"
         className={styles.copyButton}
