@@ -93,6 +93,11 @@
   margin-top: 2rem;
 }
 
+/* Keeps lines short enough to read comfortably on wide screens */
+.aboutCard p {
+  max-width: 70ch;
+}
+
 .aboutCard p:last-child {
   margin-bottom: 0;
 }

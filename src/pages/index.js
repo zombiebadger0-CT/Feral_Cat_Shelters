@@ -88,8 +88,8 @@ export default function Home() {
           <section className={`${styles.card} ${styles.aboutCard}`}>
             <Heading as="h3">Who we are</Heading>
             <p>
-              This page is a simple coalition of volunteers in the rescue
-              community that build shelters for feral cats and offer them for
+              We’re a simple coalition of volunteers in the rescue
+              community who build shelters for feral cats and offer them for
               free. This page serves only as a directory to help you find
               shelters for your feline neighbors.
             </p>
