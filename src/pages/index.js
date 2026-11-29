@@ -26,7 +26,7 @@ function HomepageHeader() {
 
 const highlights = [
   {
-    title: 'Request a Shelter',
+    title: 'Request a shelter',
     body: 'Caring for a colony or a single outdoor cat? Tell us what you need and we’ll set aside shelters for you to pick up.',
     to: '/request-a-shelter',
     cta: 'Request a shelter →',
@@ -39,7 +39,7 @@ const highlights = [
   },
   {
     title: 'Getting them where they’re needed',
-    body: 'We work to place shelters with colony caretakers and neighbors across Central CT who look after community cats.',
+    body: 'We work to place shelters with colony caretakers and neighbors across Connecticut who look after community cats.',
   },
 ];
 
@@ -68,7 +68,7 @@ export default function Home() {
       <main className={styles.main}>
         <div className="container">
           <section className={styles.intro}>
-            <Heading as="h2">Why shelters matter</Heading>
+            <Heading as="h2">Why offer shelters to your feral community cats?</Heading>
             <p>
               Connecticut winters are hard on outdoor cats. A simple insulated
               shelter keeps them dry, out of the wind, and warm enough to make

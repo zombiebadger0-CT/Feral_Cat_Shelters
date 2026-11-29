@@ -3,8 +3,8 @@ import {themes as prismThemes} from 'prism-react-renderer';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'Feral Cat Shelters Central CT',
-  tagline: 'Warm, dry winter shelters for the community cats of Central Connecticut',
+  title: 'Connecticut Cat Shelters',
+  tagline: 'Free winter shelters for the feral community cats of Connecticut.',
   favicon: 'img/favicon.ico',
 
   future: {
@@ -88,12 +88,15 @@ const config = {
         respectPrefersColorScheme: false,
       },
       navbar: {
-        title: 'Feral Cat Shelters Central CT',
-        items: [{to: '/', label: 'Home', position: 'left'}],
+        title: 'Connecticut Cat Shelters',
+        items: [
+          {to: '/request-a-shelter', label: 'Request', position: 'left'},
+          {to: '/donate-materials', label: 'Donate', position: 'left'},
+        ],
       },
       footer: {
         style: 'dark',
-        copyright: `© ${new Date().getFullYear()} Feral Cat Shelters Central CT`,
+        copyright: `© ${new Date().getFullYear()} Connecticut Cat Shelters`,
       },
       prism: {
         theme: prismThemes.github,
