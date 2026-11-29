@@ -89,9 +89,20 @@
   color: var(--winter-earth);
 }
 
+.aboutCard {
+  margin-top: 2rem;
+}
+
+.aboutCard p:last-child {
+  margin-bottom: 0;
+}
+
 @media screen and (max-width: 996px) {
   .card {
     margin-bottom: 1rem;
+  }
+  .aboutCard {
+    margin-top: 1rem;
   }
 }
 

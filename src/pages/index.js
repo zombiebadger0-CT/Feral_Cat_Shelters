@@ -84,6 +84,22 @@ export default function Home() {
               </div>
             ))}
           </div>
+          {/* Full width under the three action cards. Not a link. */}
+          <section className={`${styles.card} ${styles.aboutCard}`}>
+            <Heading as="h3">Who we are</Heading>
+            <p>
+              This page is a simple coalition of volunteers in the rescue
+              community that build shelters for feral cats and offer them for
+              free. This page serves only as a directory to help you find
+              shelters for your feline neighbors.
+            </p>
+            <p>
+              <strong>
+                Please note: This page does not offer trapping, neutering, or
+                rescue services.
+              </strong>
+            </p>
+          </section>
         </div>
       </main>
     </Layout>
