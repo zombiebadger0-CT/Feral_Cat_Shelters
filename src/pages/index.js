@@ -27,19 +27,21 @@ function HomepageHeader() {
 const highlights = [
   {
     title: 'Request a shelter',
-    body: 'Caring for a colony or a single outdoor cat? Tell us what you need and we’ll set aside shelters for you to pick up.',
+    body: 'Caring for a colony or an outdoor cat? Request a shelter! We have pickup locations in Terryville and Glastonbury.',
     to: '/request-a-shelter',
     cta: 'Request a shelter →',
   },
   {
     title: 'Donate shelter materials',
-    body: 'Our shelters are built from everyday materials you might already have lying around: storage totes, foam insulation boards, and straw. Your extras can keep a cat warm this winter.',
+    body: 'Our shelters are built from upcycled materials you might already have lying around! Contact us for donation drop-off or pickup! Or check out our Amazon wish list!',
     to: '/donate-materials',
     cta: 'Donate materials →',
   },
   {
-    title: 'Getting them where they’re needed',
-    body: 'We work to place shelters with colony caretakers and neighbors across Connecticut who look after community cats.',
+    title: 'Download instructions',
+    body: 'Want to build your own shelter? We have instructions for that! Don’t know how to properly set up your shelter for your cats? We have instructions for that too! Check out our library of helpful instructions.',
+    to: '/instructions',
+    cta: 'See instructions library →',
   },
 ];
 

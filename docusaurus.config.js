@@ -53,9 +53,9 @@ const config = {
     // Don't add volunteers' names here: this file is public on GitHub.
     hubs: [
       {
-        town: 'Bristol',
+        town: 'Terryville',
         serves: [],
-        email: '', // bristol@ctcatshelters.org — turn on when ready for requests
+        email: '', // terryville@ctcatshelters.org — turn on when ready for requests
       },
       {
         town: 'Glastonbury',
@@ -102,8 +102,9 @@ const config = {
         // would otherwise read the name twice.
         logo: {src: 'img/logo.png', width: 32, height: 32},
         items: [
-          {to: '/request-a-shelter', label: 'Request', position: 'left'},
-          {to: '/donate-materials', label: 'Donate', position: 'left'},
+          {to: '/request-a-shelter', label: 'Request Shelters', position: 'right'},
+          {to: '/donate-materials', label: 'Donate Materials', position: 'right'},
+          {to: '/instructions', label: 'Download Instructions', position: 'right'},
         ],
       },
       footer: {

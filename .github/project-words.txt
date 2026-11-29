@@ -7,5 +7,7 @@ noopener
 noreferrer
 Plainville
 Southington
+Terryville
+upcycled
 WCAG
 zombiebadger
