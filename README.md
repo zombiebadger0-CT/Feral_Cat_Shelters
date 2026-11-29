@@ -16,6 +16,33 @@ npm run serve    # preview the production build
 Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages.
 In the repo settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
 
+## Pull request checks
+
+Every pull request into `main` runs these checks. They must pass before the pull request can merge.
+
+| Check | What it does | Workflow |
+|---|---|---|
+| Conventional Commits title | The PR title must look like `type: description`, for example `docs: add Glastonbury hub email`. Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`. | `.github/workflows/pr-title.yml` |
+| Build site | Builds the site. Fails on broken links between pages. | `.github/workflows/pr-checks.yml` |
+| Spelling (cspell) | Checks spelling in `src/`, `README.md`, and `docusaurus.config.js`. | `.github/workflows/pr-checks.yml` |
+| Style (Vale) | Checks the built pages and README against the Google developer documentation style guide. Only errors fail the check, but warnings and suggestions show in the log too. | `.github/workflows/pr-checks.yml` |
+| Links (lychee) | Checks that every link in the built site works. Also runs every Monday to catch links that other sites broke. | `.github/workflows/pr-checks.yml` |
+
+Pull requests are squash-merged, so the PR title becomes the commit message on `main`.
+
+### Run the checks on your computer
+
+```bash
+npm run lint:spelling   # spelling
+npm run build           # build, and check links between pages
+npm run lint:style      # style; needs Vale installed (https://vale.sh/docs/install), then run `vale sync` once
+```
+
+### Fix a spelling failure
+
+If cspell flags a word that is spelled correctly (a town name, for example), add it to `.github/project-words.txt`, one word per line.
+For Vale, add accepted terms to `.vale/styles/config/vocabularies/Project/accept.txt`.
+
 ## Colors (Winter Shelter palette)
 
 | Name | Hex | Use |

@@ -21,3 +21,7 @@ yarn-error.log*
 
 # Private notes (local only)
 private-notes/
+
+# Vale styles downloaded by `vale sync` (keep only our own vocabulary)
+.vale/styles/*
+!.vale/styles/config/
