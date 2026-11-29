@@ -7,4 +7,5 @@ noopener
 noreferrer
 Plainville
 Southington
+WCAG
 zombiebadger
