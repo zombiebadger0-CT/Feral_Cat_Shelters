@@ -63,8 +63,10 @@ const config = {
         email: '', // glastonbury@ctcatshelters.org — turn on when ready for requests
       },
     ],
+    // Where materials donations go, shown on the Donate Materials page.
+    donationHub: {town: 'Glastonbury', email: 'glastonbury@ctcatshelters.org'},
     // Amazon wish list link, shown on the Donate Materials page.
-    amazonWishlistUrl: '',
+    amazonWishlistUrl: 'https://www.amazon.com/hz/wishlist/ls/38E2ET674BAAD?ref_=wl_share',
   },
 
   i18n: {

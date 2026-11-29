@@ -77,3 +77,24 @@
     padding: 1.25rem;
   }
 }
+
+.lead + .lead {
+  margin-top: -1rem;
+}
+
+.cardAction {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.subhead {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.cardAction :global(.button) {
+  white-space: normal;
+}

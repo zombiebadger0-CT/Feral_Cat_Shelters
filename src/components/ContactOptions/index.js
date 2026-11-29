@@ -1,3 +1,4 @@
+import {useState} from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import styles from './styles.module.css';
 
@@ -52,5 +53,55 @@ export function LinkButton({label, href}) {
       aria-disabled="true">
       {label} <small>(coming soon)</small>
     </span>
+  );
+}
+
+/**
+ * An email address shown as text, with a small copy button beside it.
+ * Hovering or focusing the button shows a "Copy email address" tooltip;
+ * after a click it briefly says "Copied!".
+ */
+export function CopyableEmail({email}) {
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard blocked (rare); the address is still visible to copy by hand.
+    }
+  }
+
+  const tip = copied ? 'Copied!' : 'Copy email address';
+
+  return (
+    <p className={styles.email}>
+      {/* <code> keeps Vale from flagging the lowercase town name in the address. */}
+      <code className={styles.emailText}>{email}</code>
+      <button
+        type="button"
+        className={styles.copyButton}
+        onClick={copy}
+        aria-label={tip}>
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
+        <span className={styles.tooltip} role="status">
+          {tip}
+        </span>
+      </button>
+    </p>
   );
 }
