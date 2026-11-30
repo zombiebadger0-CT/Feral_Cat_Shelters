@@ -89,8 +89,21 @@
   color: var(--winter-earth);
 }
 
-.aboutCard {
+.aboutRow {
   margin-top: 2rem;
+}
+
+/* Button and copyable email centered at the bottom, like the other pages */
+.cardAction {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.cardAction :global(.button) {
+  white-space: normal;
 }
 
 /* Keeps lines short enough to read comfortably on wide screens */
@@ -106,8 +119,8 @@
   .card {
     margin-bottom: 1rem;
   }
-  .aboutCard {
-    margin-top: 1rem;
+  .aboutRow {
+    margin-top: 0;
   }
 }
 

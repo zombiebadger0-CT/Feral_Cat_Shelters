@@ -3,6 +3,7 @@ import Heading from '@theme/Heading';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import {LinkButton, CopyableEmail} from '@site/src/components/ContactOptions';
 import styles from './index.module.css';
 
 function HomepageHeader() {
@@ -64,13 +65,19 @@ function HighlightCard({title, body, to, cta}) {
 
 export default function Home() {
   const {siteConfig} = useDocusaurusContext();
+  const infoEmail = siteConfig.customFields?.contact?.email;
+  const hubEmailHref =
+    infoEmail &&
+    `mailto:${infoEmail}?subject=${encodeURIComponent('Becoming an area hub')}`;
   return (
     <Layout title="Home" description={siteConfig.tagline}>
       <HomepageHeader />
       <main className={styles.main}>
         <div className="container">
           <section className={styles.intro}>
-            <Heading as="h2">Why offer shelters to your feral community cats?</Heading>
+            <Heading as="h2">
+              Why offer shelters to your feral community cats?
+            </Heading>
             <p>
               Connecticut winters are hard on outdoor cats. A simple insulated
               shelter keeps them dry, out of the wind, and warm enough to make
@@ -84,22 +91,44 @@ export default function Home() {
               </div>
             ))}
           </div>
-          {/* Full width under the three action cards. Not a link. */}
-          <section className={`${styles.card} ${styles.aboutCard}`}>
-            <Heading as="h3">Who we are</Heading>
-            <p>
-              We’re a simple coalition of volunteers in the rescue
-              community who build shelters for feral cats and offer them for
-              free. This page serves only as a directory to help you find
-              shelters for your feline neighbors.
-            </p>
-            <p>
-              <strong>
-                Please note: This page does not offer trapping, neutering, or
-                rescue services.
-              </strong>
-            </p>
-          </section>
+          {/* Under the three action cards: "Who we are" spans two columns and
+              the "Become an area hub" card sits beside it. Neither is a link. */}
+          <div className={`row ${styles.aboutRow}`}>
+            <div className="col col--8">
+              <section className={`${styles.card} ${styles.aboutCard}`}>
+                <Heading as="h3">Who we are</Heading>
+                <p>
+                  We’re a simple coalition of volunteers in the rescue community
+                  who build shelters for feral cats and offer them for free.
+                  This page serves only as a directory to help you find shelters
+                  for your feline neighbors.
+                </p>
+                <p>
+                  <strong>
+                    Please note: This page does not offer trapping, neutering,
+                    or rescue services.
+                  </strong>
+                </p>
+              </section>
+            </div>
+            <div className="col col--4">
+              <section className={styles.card}>
+                <Heading as="h3">Become an area hub</Heading>
+                <p>
+                  If you build shelters to donate to your local feral cat
+                  caretakers and you would like to be listed as an area hub on
+                  this site, send us an email! We would love to have you here!
+                </p>
+                <div className={styles.cardAction}>
+                  <LinkButton
+                    label="Email for information"
+                    href={hubEmailHref}
+                  />
+                  {infoEmail && <CopyableEmail email={infoEmail} />}
+                </div>
+              </section>
+            </div>
+          </div>
         </div>
       </main>
     </Layout>
