@@ -1,24 +1,32 @@
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import ContactOptions, {LinkButton} from '@site/src/components/ContactOptions';
+import {LinkButton, CopyableEmail} from '@site/src/components/ContactOptions';
 import styles from './request-a-shelter.module.css';
 
 const SUBJECT = 'Shelter request';
 
 /** One pickup hub. Its details come from `customFields.hubs` in docusaurus.config.js. */
-function HubCard({town, serves = [], email}) {
+function HubCard({town, location, serves = [], email}) {
   const href =
     email && `mailto:${email}?subject=${encodeURIComponent(`${SUBJECT}: ${town}`)}`;
   return (
     <li className={styles.hub}>
-      <Heading as="h3">{town} hub</Heading>
+      <Heading as="h3">
+        {town} hub
+        {location && (
+          <span className={styles.hubLocation}> (located {location})</span>
+        )}
+      </Heading>
       {serves.length > 0 && (
         <p className={styles.serves}>
           <strong>Serves:</strong> {serves.join(', ')}
         </p>
       )}
-      <LinkButton label={`Email the ${town} hub`} href={href} />
+      <div className={styles.cardAction}>
+        <LinkButton label={`Email ${town} hub`} href={href} />
+        {email && <CopyableEmail email={email} />}
+      </div>
     </li>
   );
 }
@@ -36,22 +44,22 @@ export default function RequestAShelter() {
           <div className={styles.wrapper}>
             <Heading as="h1">Request a shelter</Heading>
             <p className={styles.lead}>
-              Caring for a colony or a single outdoor cat? Shelters are handed
-              out by local volunteers at pickup hubs. Message your nearest hub
-              and they’ll arrange a time and place with you.
+              Our shelters are built and handed out by local volunteers at
+              pickup locations. To request 1–5 shelters, message your nearest
+              hub and we will arrange a day and time for pickup.
             </p>
 
             <section className={styles.card}>
-              <Heading as="h2">Please include</Heading>
+              <Heading as="h2">When emailing us, please include:</Heading>
               <ul>
-                <li>Your name and town</li>
-                <li>How many shelters you need (up to 10)</li>
-                <li>A little about the colony or cat you’re protecting</li>
+                <li>Your location</li>
+                <li>Number of shelters requesting (up to 5)</li>
+                <li>What day and time you’d like to pick up</li>
               </ul>
               <p className={styles.note}>
-                Pickups happen at a public spot, shared once your request is
-                confirmed. Your information is used only to arrange your
-                shelter pickup.
+                Please note it may be possible for us to arrange a meeting
+                halfway or a drop-off, but we are just volunteers ourselves and
+                cannot guarantee that service.
               </p>
             </section>
 
@@ -62,14 +70,6 @@ export default function RequestAShelter() {
                   <HubCard key={hub.town} {...hub} />
                 ))}
               </ul>
-            </section>
-
-            <section className={styles.card}>
-              <Heading as="h2">No hub near you, or not sure?</Heading>
-              <p>
-                Send us a message and we’ll point you to the right hub.
-              </p>
-              <ContactOptions subject={SUBJECT} />
             </section>
           </div>
         </div>
