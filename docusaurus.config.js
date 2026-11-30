@@ -45,7 +45,8 @@ const config = {
     },
     // Pickup hubs, shown on the Request a Shelter page in this order.
     // To add a hub, copy one entry and change it:
-    //   town:   the hub's town (the card heading)
+    //   town:     the hub's town (the card heading)
+    //   location: a rough landmark shown after the heading, e.g. 'near Rte 6 x Rte 72'.
     //   serves: towns this hub covers, e.g. ['Bristol', 'Plainville', 'Southington'].
     //           Leave empty [] to hide the "Serves" line.
     //   email:  the hub's address, named for the town, not the volunteer.
@@ -54,13 +55,15 @@ const config = {
     hubs: [
       {
         town: 'Terryville',
+        location: 'near Rte 6 x Rte 72',
         serves: [],
-        email: '', // terryville@ctcatshelters.org — turn on when ready for requests
+        email: 'terryville@ctcatshelters.org',
       },
       {
         town: 'Glastonbury',
+        location: 'near Rte 2 x Rte 3',
         serves: [],
-        email: '', // glastonbury@ctcatshelters.org — turn on when ready for requests
+        email: 'glastonbury@ctcatshelters.org',
       },
     ],
     // Where materials donations go, shown on the Donate Materials page.

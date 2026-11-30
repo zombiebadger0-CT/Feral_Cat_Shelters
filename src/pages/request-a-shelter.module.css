@@ -68,6 +68,16 @@
   white-space: normal;
 }
 
+.hubLocation {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--winter-earth);
+}
+
+.hub .cardAction {
+  margin-top: 0.75rem;
+}
+
 .serves {
   margin-bottom: 0.75rem;
 }
