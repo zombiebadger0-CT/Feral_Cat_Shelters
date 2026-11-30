@@ -1,0 +1,104 @@
+.page {
+  padding: 3rem 0 4rem;
+}
+
+.file {
+  margin-bottom: 3rem;
+  /* Keep the heading clear of the sticky top navbar when jumped to. */
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.file h2 {
+  font-size: 1.4rem;
+}
+
+/* Holds the thumbnail, file details, and buttons in one column the width of
+   the thumbnail, so the details and buttons sit centered under the image. */
+.preview {
+  max-width: 360px;
+  text-align: center;
+}
+
+.thumbnail {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--shelter-silver);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(36 51 77 / 12%);
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+.thumbnail:hover {
+  box-shadow: 0 6px 18px rgb(36 51 77 / 22%);
+  transform: translateY(-2px);
+}
+
+.thumbnail:focus-visible {
+  outline: 3px solid var(--evergreen);
+  outline-offset: 3px;
+}
+
+.thumbnail img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.details {
+  color: var(--winter-earth);
+  font-size: 0.95rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.actions :global(.button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+}
+
+.sideNav {
+  position: sticky;
+  top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.sideNavTitle {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0 0 0.5rem;
+  padding-left: var(--ifm-toc-padding-horizontal);
+}
+
+/* The collapsible menu is only for small screens; the side nav is only for
+   wide screens. 996px matches where Docusaurus hides its own side menus. */
+.mobileNav {
+  display: none;
+}
+
+@media (max-width: 996px) {
+  .mobileNav {
+    display: block;
+  }
+
+  .sideNav {
+    display: none;
+  }
+}
