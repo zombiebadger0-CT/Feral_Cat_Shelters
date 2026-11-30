@@ -2,80 +2,66 @@
   padding: 3rem 0 4rem;
 }
 
+/* The files on the left and the side menu on the right. The side menu is a
+   fixed narrow width, so the files get the rest of the space. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  column-gap: 3rem;
+  align-items: start;
+}
+
+.content {
+  min-width: 0;
+}
+
+/* The files sit two across when there's room (three across on wide screens),
+   and stack in one column on narrow screens. Each column is at least 220px
+   wide, and the max-width keeps each one at 300px or less. */
+.files {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  max-width: calc(2 * 300px + 2rem);
+  gap: 3rem 2rem;
+}
+
+/* Three across on wide screens. 1440px is where the page container gets
+   wider, so three full-size (300px) columns fit. Below that, it stays at two
+   so the thumbnails don't shrink. */
+@media (min-width: 1440px) {
+  .files {
+    max-width: calc(3 * 300px + 2 * 2rem);
+  }
+}
+
+/* Each file uses two rows of the grid (heading, then preview), shared with the
+   file next to it. So if one title wraps onto two lines, the thumbnails still
+   line up. */
 .file {
-  margin-bottom: 3rem;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  row-gap: 0;
+  align-content: start;
   /* Keep the heading clear of the sticky top navbar when jumped to. */
   scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
 }
 
 .file h2 {
-  font-size: 1.4rem;
-}
-
-/* Holds the thumbnail, file details, and buttons in one column the width of
-   the thumbnail, so the details and buttons sit centered under the image. */
-.preview {
-  max-width: 360px;
-  text-align: center;
-}
-
-.thumbnail {
-  display: block;
-  width: 100%;
-  border: 1px solid var(--shelter-silver);
-  border-radius: 8px;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: 0 2px 8px rgb(36 51 77 / 12%);
-  transition:
-    box-shadow 0.2s,
-    transform 0.2s;
-}
-
-.thumbnail:hover {
-  box-shadow: 0 6px 18px rgb(36 51 77 / 22%);
-  transform: translateY(-2px);
-}
-
-.thumbnail:focus-visible {
-  outline: 3px solid var(--evergreen);
-  outline-offset: 3px;
-}
-
-.thumbnail img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.details {
-  color: var(--winter-earth);
-  font-size: 0.95rem;
-  margin: 0.75rem 0 1rem;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
-.actions :global(.button) {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.icon {
-  width: 1.15em;
-  height: 1.15em;
-  flex-shrink: 0;
+  font-size: 1.3rem;
+  align-self: end;
 }
 
 .sideNav {
   position: sticky;
   top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+/* Docusaurus hides its side menu below 996px wide. Keep it showing here until
+   the layout below switches to the collapsible menu. */
+.sideNav .sideToc {
+  display: block;
+  position: static;
 }
 
 .sideNavTitle {
@@ -87,13 +73,17 @@
   padding-left: var(--ifm-toc-padding-horizontal);
 }
 
-/* The collapsible menu is only for small screens; the side nav is only for
-   wide screens. 996px matches where Docusaurus hides its own side menus. */
+/* The collapsible menu is only for small screens; the side menu is only for
+   wider screens. */
 .mobileNav {
   display: none;
 }
 
-@media (max-width: 996px) {
+@media (max-width: 767px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .mobileNav {
     display: block;
   }
