@@ -1,0 +1,78 @@
+/* Two columns on wide screens: the intro and contact cards on the left, and
+   the donation flyer on the right, so the flyer is visible without scrolling.
+   On small screens everything stacks, with the flyer right after the intro. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 640px) 280px;
+  grid-template-areas:
+    'intro flyer'
+    'main flyer';
+  column-gap: 3rem;
+  justify-content: center;
+  align-items: start;
+}
+
+.intro {
+  grid-area: intro;
+}
+
+.main {
+  grid-area: main;
+}
+
+/* Let grid items shrink below their content width on narrow screens. */
+.intro,
+.main,
+.flyer {
+  min-width: 0;
+}
+
+.flyer {
+  grid-area: flyer;
+  /* Line the thumbnail up with the top of the page heading. */
+  padding-top: 0.5rem;
+}
+
+/* Keep the flyer in view while scrolling, but only when the window is tall
+   enough to show all of it, including the buttons. */
+@media (min-height: 720px) {
+  .flyer {
+    position: sticky;
+    top: calc(var(--ifm-navbar-height) + 1.5rem);
+  }
+}
+
+.flyer h2 {
+  font-size: 1.15rem;
+  margin: 1rem 0 0.25rem;
+}
+
+.flyerNote {
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+@media (max-width: 996px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 640px;
+    margin: 0 auto;
+    grid-template-areas:
+      'intro'
+      'flyer'
+      'main';
+  }
+
+  .flyer {
+    position: static;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    background: #fff;
+    border: 1px solid var(--shelter-silver);
+    border-radius: 8px;
+  }
+
+  .flyer h2 {
+    margin-top: 0;
+  }
+}

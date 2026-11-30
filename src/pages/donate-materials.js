@@ -2,7 +2,10 @@ import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {LinkButton, CopyableEmail} from '@site/src/components/ContactOptions';
+import PdfPreview from '@site/src/components/PdfPreview';
+import {DONATION_FLYER} from '@site/src/data/files';
 import styles from './request-a-shelter.module.css';
+import layout from './donate-materials.module.css';
 
 const SUBJECT = 'Materials donation';
 
@@ -19,58 +22,75 @@ export default function DonateMaterials() {
       description="Donate storage totes, coolers, foam insulation, and other materials for feral cat shelters in Connecticut.">
       <main className={styles.page}>
         <div className="container">
-          <div className={styles.wrapper}>
-            <Heading as="h1">Donate materials</Heading>
-            <p className={styles.lead}>
-              Our shelters are built from everyday upcycled materials like
-              storage totes, coolers, and foam insulation boards. Have some to
-              donate? Send us a message and we’ll arrange a pickup or drop-off.
-            </p>
-            <p className={styles.lead}>
-              Or consider our{' '}
-              {wishlistUrl ? (
-                <a href={wishlistUrl} target="_blank" rel="noopener noreferrer">
-                  Amazon wishlist
-                </a>
-              ) : (
-                'Amazon wishlist'
-              )}{' '}
-              to help with consumables like duct tape, pens, and Tractor Supply
-              gift cards for straw.
-            </p>
-
-            <section className={styles.card}>
-              <Heading as="h2">Contact us with donations</Heading>
-              <p className={styles.subhead}>Please include in your email:</p>
-              <ul>
-                <li>What materials you have to donate</li>
-                <li>Your location</li>
-                <li>
-                  If you can drop off in Glastonbury (near Rte 2 x Rte 3) or
-                  want to arrange a pickup
-                </li>
-                <li>A photo or two of the items if possible</li>
-              </ul>
-              <div className={styles.cardAction}>
-                <LinkButton
-                  label={`Email our ${hub.town ?? 'Glastonbury'} hub`}
-                  href={emailHref}
-                />
-                {hub.email && <CopyableEmail email={hub.email} />}
-              </div>
-            </section>
-
-            <section className={styles.card}>
-              <Heading as="h2">Donate from our Amazon Wishlist</Heading>
-              <p>
-                Our wishlist has the supplies we use most, like duct tape and
-                pens, or buy a Tractor Supply gift card to give out with
-                shelters so recipients can buy fresh straw bedding.
+          <div className={layout.layout}>
+            <div className={layout.intro}>
+              <Heading as="h1">Donate materials</Heading>
+              <p className={styles.lead}>
+                Our shelters are built from everyday upcycled materials like
+                storage totes, coolers, and foam insulation boards. Have some to
+                donate? Send us a message and we’ll arrange a pickup or drop-off.
               </p>
-              <div className={styles.cardAction}>
-                <LinkButton label="View Amazon Wishlist" href={wishlistUrl} />
-              </div>
+              <p className={styles.lead}>
+                Or consider our{' '}
+                {wishlistUrl ? (
+                  <a href={wishlistUrl} target="_blank" rel="noopener noreferrer">
+                    Amazon wishlist
+                  </a>
+                ) : (
+                  'Amazon wishlist'
+                )}{' '}
+                to help with consumables like duct tape, pens, and Tractor Supply
+                gift cards for straw.
+              </p>
+            </div>
+
+            <section
+              className={layout.flyer}
+              aria-labelledby={DONATION_FLYER.id}>
+              <PdfPreview file={DONATION_FLYER} compact>
+                <Heading as="h2" id={DONATION_FLYER.id}>
+                  {DONATION_FLYER.title}
+                </Heading>
+                <p className={layout.flyerNote}>
+                  What we need, and how to donate. Print it or share it.
+                </p>
+              </PdfPreview>
             </section>
+
+            <div className={layout.main}>
+              <section className={styles.card}>
+                <Heading as="h2">Contact us with donations</Heading>
+                <p className={styles.subhead}>Please include in your email:</p>
+                <ul>
+                  <li>What materials you have to donate</li>
+                  <li>Your location</li>
+                  <li>
+                    If you can drop off in Glastonbury (near Rte 2 x Rte 3) or
+                    want to arrange a pickup
+                  </li>
+                  <li>A photo or two of the items if possible</li>
+                </ul>
+                <div className={styles.cardAction}>
+                  <LinkButton
+                    label={`Email our ${hub.town ?? 'Glastonbury'} hub`}
+                    href={emailHref}
+                  />
+                  {hub.email && <CopyableEmail email={hub.email} />}
+                </div>
+              </section>
+
+              <section className={styles.card}>
+                <Heading as="h2">Donate from our Amazon Wishlist</Heading>
+                <p>
+                  Our wishlist has the supplies we use most, like duct tape and
+                  pens, or buy a Tractor Supply gift card to give out with
+                  shelters so recipients can buy fresh straw bedding.
+                </p>
+                <div className={styles.cardAction}>
+                  <LinkButton label="View Amazon Wishlist" href={wishlistUrl} />
+                </div>
+              </section>
+            </div>
           </div>
         </div>
       </main>
