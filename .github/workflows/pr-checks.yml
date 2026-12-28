@@ -117,6 +117,8 @@ jobs:
           output: lychee/amazon.md
           args: >-
             --no-progress
+            --root-dir ${{ github.workspace }}/build
+            --fallback-extensions html
             --include '^https?://([a-z0-9-]+\.)*amazon\.com'
             --exclude '.*'
             'build/**/*.html'
