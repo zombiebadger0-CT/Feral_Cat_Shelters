@@ -2,6 +2,47 @@
 
 A page to help distribute feral cat shelters in CT. Built with [Docusaurus](https://docusaurus.io/) and hosted on GitHub Pages.
 
+## Tools used
+
+### Build the site
+
+| Tool | How this project uses it |
+|---|---|
+| [Docusaurus](https://docusaurus.io/) 3 | Builds the site. Site settings, the pickup hub list, and contact details are in `docusaurus.config.js`. |
+| [React](https://react.dev/) 19 | Each page in `src/pages/` is a React file. Shared parts, such as the email buttons, are in `src/components/`. |
+| CSS modules | Each page has its own `.module.css` file. Site-wide colors are in `src/css/custom.css`. |
+| [Node.js](https://nodejs.org/) 24 and npm | npm installs the packages and runs the commands in [Local development](#local-development). |
+
+### Host the site and email
+
+| Tool | How this project uses it |
+|---|---|
+| GitHub | Stores the code and its history, and runs pull request reviews. |
+| GitHub Pages | Hosts the live site. |
+| GitHub Actions | Builds and publishes the site on every push to `main`, and runs the [pull request checks](#pull-request-checks). |
+| Cloudflare | Manages the `ctcatshelters.org` domain and its DNS records. Cloudflare Email Routing forwards each hub address, such as `glastonbury@ctcatshelters.org`, to the volunteer who runs that hub. |
+| Gmail | Volunteers read hub email in Gmail, and can reply from the hub address. |
+
+### Check quality
+
+| Tool | How this project uses it |
+|---|---|
+| [cspell](https://cspell.org/) | Checks spelling. |
+| [Vale](https://vale.sh/) | Checks writing style against the Google developer documentation style guide. |
+| [lychee](https://lychee.cli.rs/) | Checks that every link works. |
+| [pa11y-ci](https://github.com/pa11y/pa11y-ci) | Checks accessibility against WCAG 2 level AA. |
+| [action-semantic-pull-request](https://github.com/amannn/action-semantic-pull-request) | Checks that pull request titles follow Conventional Commits. |
+| Dependabot | Opens weekly pull requests to update npm packages and GitHub Actions. |
+
+For details on each check, see [Pull request checks](#pull-request-checks).
+
+### Services the site links to
+
+| Service | How this project uses it |
+|---|---|
+| Amazon wish list | Lets people buy shelter materials to donate. Linked from the Donate Materials page. |
+| PDF files in `static/files/` | The shelter setup guide and the donation flyer, linked from the Download Instructions page. |
+
 ## Local development
 
 ```bash
