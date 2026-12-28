@@ -1,5 +1,6 @@
-/* Two columns on wide screens: the intro and contact cards on the left, and
-   the donation flyer on the right, so the flyer is visible without scrolling.
+/* Also used by the Request a shelter page (request-a-shelter.js).
+   Two columns on wide screens: the intro and contact cards on the left, and
+   the flyer on the right, so the flyer is visible without scrolling.
    On small screens everything stacks, with the flyer right after the intro. */
 .layout {
   display: grid;
