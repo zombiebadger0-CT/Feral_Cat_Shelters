@@ -58,6 +58,20 @@
   margin-top: 1.5rem;
 }
 
+/* Wishlist buttons: same columns as the hub cards, so each button lines up
+   under its hub, and they stack when there isn't room. */
+.wishlists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  justify-items: center;
+  margin-top: 1.5rem;
+}
+
+.wishlists :global(.button) {
+  white-space: normal;
+}
+
 .donationHub {
   display: flex;
   flex-direction: column;

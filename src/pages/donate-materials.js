@@ -9,6 +9,9 @@ import layout from './donate-materials.module.css';
 
 const SUBJECT = 'Materials donation';
 
+/** Links the intro text to the Amazon wishlist card further down the page. */
+const WISHLIST_ID = 'amazon-wishlist';
+
 /** One donation hub. Its details come from `customFields.donationHubs` in docusaurus.config.js. */
 function DonationHubCard({town, email, dropOff, mapUrl}) {
   const href = email && `mailto:${email}?subject=${encodeURIComponent(SUBJECT)}`;
@@ -36,7 +39,6 @@ function DonationHubCard({town, email, dropOff, mapUrl}) {
 
 export default function DonateMaterials() {
   const {siteConfig} = useDocusaurusContext();
-  const wishlistUrl = siteConfig.customFields?.amazonWishlistUrl;
   const hubs = [...(siteConfig.customFields?.donationHubs ?? [])].sort((a, b) =>
     a.town.localeCompare(b.town),
   );
@@ -57,13 +59,7 @@ export default function DonateMaterials() {
               </p>
               <p className={styles.lead}>
                 Or consider our{' '}
-                {wishlistUrl ? (
-                  <a href={wishlistUrl} target="_blank" rel="noopener noreferrer">
-                    Amazon wishlist
-                  </a>
-                ) : (
-                  'Amazon wishlist'
-                )}{' '}
+                <a href={`#${WISHLIST_ID}`}>Amazon wishlist</a>{' '}
                 to help with consumables like duct tape, pens, and Tractor Supply
                 gift cards for straw.
               </p>
@@ -100,14 +96,23 @@ export default function DonateMaterials() {
               </section>
 
               <section className={styles.card}>
-                <Heading as="h2">Donate from our Amazon Wishlist</Heading>
+                <Heading as="h2" id={WISHLIST_ID}>
+                  Donate from our Amazon Wishlist
+                </Heading>
                 <p>
                   Our wishlist has the supplies we use most, like duct tape and
                   pens, or buy a Tractor Supply gift card to give out with
                   shelters so recipients can buy fresh straw bedding.
                 </p>
-                <div className={styles.cardAction}>
-                  <LinkButton label="View Amazon Wishlist" href={wishlistUrl} />
+                <p>Click on a link to ship materials to a specific hub.</p>
+                <div className={layout.wishlists}>
+                  {hubs.map(({town, wishlistUrl}) => (
+                    <LinkButton
+                      key={town}
+                      label={`${town} Wishlist`}
+                      href={wishlistUrl}
+                    />
+                  ))}
                 </div>
               </section>
             </div>
