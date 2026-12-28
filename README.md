@@ -40,7 +40,6 @@ For details on each check, see [Pull request checks](#pull-request-checks).
 
 | Service | How this project uses it |
 |---|---|
-| Facebook, WhatsApp, and text message | General contact options for visitors who have no hub nearby or aren't sure which hub to use. |
 | Amazon wish list | Lets people buy shelter materials to donate. Linked from the Donate Materials page. |
 | PDF files in `static/files/` | The shelter setup guide and the donation flyer, linked from the Download Instructions page. |
 
