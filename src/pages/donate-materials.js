@@ -9,12 +9,36 @@ import layout from './donate-materials.module.css';
 
 const SUBJECT = 'Materials donation';
 
+/** One donation hub. Its details come from `customFields.donationHubs` in docusaurus.config.js. */
+function DonationHubCard({town, email, dropOff, mapUrl}) {
+  const href = email && `mailto:${email}?subject=${encodeURIComponent(SUBJECT)}`;
+  return (
+    <li className={`${styles.hub} ${layout.donationHub}`}>
+      <Heading as="h3">{town}</Heading>
+      <LinkButton label={`Email our ${town} hub`} href={href} />
+      {email && <CopyableEmail email={email} />}
+      <p className={layout.dropOff}>
+        {dropOff}
+        {mapUrl && (
+          <a
+            href={mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View on Google Maps: ${town} drop-off area`}>
+            View on Google Maps
+          </a>
+        )}
+      </p>
+    </li>
+  );
+}
+
 export default function DonateMaterials() {
   const {siteConfig} = useDocusaurusContext();
   const wishlistUrl = siteConfig.customFields?.amazonWishlistUrl;
-  const hub = siteConfig.customFields?.donationHub ?? {};
-  const emailHref =
-    hub.email && `mailto:${hub.email}?subject=${encodeURIComponent(SUBJECT)}`;
+  const hubs = [...(siteConfig.customFields?.donationHubs ?? [])].sort((a, b) =>
+    a.town.localeCompare(b.town),
+  );
 
   return (
     <Layout
@@ -64,19 +88,14 @@ export default function DonateMaterials() {
                 <ul>
                   <li>What materials you have to donate</li>
                   <li>Your location</li>
-                  <li>
-                    If you can drop off in Glastonbury (near Rte 2 x Rte 3) or
-                    want to arrange a pickup
-                  </li>
+                  <li>If you can drop off or want to arrange a pickup</li>
                   <li>A photo or two of the items if possible</li>
                 </ul>
-                <div className={styles.cardAction}>
-                  <LinkButton
-                    label={`Email our ${hub.town ?? 'Glastonbury'} hub`}
-                    href={emailHref}
-                  />
-                  {hub.email && <CopyableEmail email={hub.email} />}
-                </div>
+                <ul className={`${styles.hubs} ${layout.donationHubs}`}>
+                  {hubs.map((hub) => (
+                    <DonationHubCard key={hub.town} {...hub} />
+                  ))}
+                </ul>
               </section>
 
               <section className={styles.card}>

@@ -52,6 +52,37 @@
   margin: 0;
 }
 
+/* Donation hub cards: side by side, or stacked when there isn't room. */
+.main .donationHubs {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  margin-top: 1.5rem;
+}
+
+.donationHub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 1.25rem 0.75rem;
+  text-align: center;
+}
+
+/* Fit the label on one line, without the underline that list links get. */
+.main .donationHub :global(.button) {
+  padding: 0.6rem 0.9rem;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.dropOff {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+}
+
+.dropOff a {
+  display: block;
+}
+
 @media (max-width: 996px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
