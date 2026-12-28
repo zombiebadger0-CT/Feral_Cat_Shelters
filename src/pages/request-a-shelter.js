@@ -7,25 +7,34 @@ import styles from './request-a-shelter.module.css';
 const SUBJECT = 'Shelter request';
 
 /** One pickup hub. Its details come from `customFields.hubs` in docusaurus.config.js. */
-function HubCard({town, location, serves = [], email}) {
+function HubCard({town, pickup, mapUrl, serves = [], email}) {
   const href =
     email && `mailto:${email}?subject=${encodeURIComponent(`${SUBJECT}: ${town}`)}`;
   return (
     <li className={styles.hub}>
-      <Heading as="h3">
-        {town} hub
-        {location && (
-          <span className={styles.hubLocation}> (located {location})</span>
-        )}
-      </Heading>
+      <Heading as="h3">{town} hub</Heading>
       {serves.length > 0 && (
         <p className={styles.serves}>
           <strong>Serves:</strong> {serves.join(', ')}
         </p>
       )}
       <div className={styles.cardAction}>
-        <LinkButton label={`Email ${town} hub`} href={href} />
+        <LinkButton label={`Email our ${town} hub`} href={href} />
         {email && <CopyableEmail email={email} />}
+        {pickup && (
+          <p className={styles.pickup}>
+            Pickup near {pickup}
+            {mapUrl && (
+              <a
+                href={mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View on Google Maps: ${town} pickup area`}>
+                View on Google Maps
+              </a>
+            )}
+          </p>
+        )}
       </div>
     </li>
   );
@@ -33,7 +42,9 @@ function HubCard({town, location, serves = [], email}) {
 
 export default function RequestAShelter() {
   const {siteConfig} = useDocusaurusContext();
-  const hubs = siteConfig.customFields?.hubs ?? [];
+  const hubs = [...(siteConfig.customFields?.hubs ?? [])].sort((a, b) =>
+    a.town.localeCompare(b.town),
+  );
 
   return (
     <Layout
