@@ -3,7 +3,7 @@
    On small screens everything stacks, with the flyer right after the intro. */
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 640px) 280px;
+  grid-template-columns: minmax(0, 720px) 280px;
   grid-template-areas:
     'intro flyer'
     'main flyer';
@@ -77,6 +77,11 @@
 .dropOff {
   margin: 0.75rem 0 0;
   font-size: 0.95rem;
+}
+
+/* Keep the routes together on their own line, so no number is left alone. */
+.dropOffArea {
+  display: block;
 }
 
 .dropOff a {

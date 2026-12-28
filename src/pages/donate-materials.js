@@ -18,7 +18,8 @@ function DonationHubCard({town, email, dropOff, mapUrl}) {
       <LinkButton label={`Email our ${town} hub`} href={href} />
       {email && <CopyableEmail email={email} />}
       <p className={layout.dropOff}>
-        {dropOff}
+        Drop off donations near{' '}
+        <span className={layout.dropOffArea}>{dropOff}</span>
         {mapUrl && (
           <a
             href={mapUrl}
