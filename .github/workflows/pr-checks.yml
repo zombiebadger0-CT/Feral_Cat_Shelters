@@ -90,7 +90,9 @@ jobs:
       # Links to ctcatshelters.org are skipped: they point at the live site,
       # which won't have a new page until after this pull request merges.
       # mailto: links are skipped by default.
-      - uses: lycheeverse/lychee-action@v2.9.0
+      # Amazon links are checked in the next step instead of this one.
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2.9.0
         with:
           args: >-
             --no-progress
@@ -98,8 +100,33 @@ jobs:
             --fallback-extensions html
             --exclude-loopback
             --exclude '^https?://(www\.)?ctcatshelters\.org'
+            --exclude '^https?://([a-z0-9-]+\.)*amazon\.com'
             'build/**/*.html'
             README.md
+      # Checks only Amazon links. Amazon often blocks automated checkers
+      # (for example, with "503 Service Unavailable") even when the link works,
+      # so a failure here is a warning and doesn't fail the check.
+      # If you see the warning, open the link in a browser to confirm it works.
+      # --include takes priority over --exclude, so only Amazon links are checked.
+      - name: Check Amazon links (warning only)
+        id: amazon
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          fail: false
+          failIfEmpty: false
+          output: lychee/amazon.md
+          args: >-
+            --no-progress
+            --root-dir ${{ github.workspace }}/build
+            --fallback-extensions html
+            --include '^https?://([a-z0-9-]+\.)*amazon\.com'
+            --exclude '.*'
+            'build/**/*.html'
+            README.md
+      - name: Warn about failed Amazon links
+        if: steps.amazon.outputs.exit_code != '0'
+        run: |
+          echo "::warning title=Amazon link check::An Amazon link could not be reached. Amazon often blocks automated checkers, so open the link in a browser to confirm it works. Details are in the job summary."
 
   accessibility:
     name: Accessibility (pa11y)
