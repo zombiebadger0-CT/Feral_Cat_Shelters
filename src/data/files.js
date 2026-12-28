@@ -24,5 +24,5 @@ export const DONATION_FLYER = {
   thumbnail: '/img/donation-flyer-thumb.jpg',
   thumbnailWidth: 640,
   thumbnailHeight: 829,
-  details: 'PDF, 1 page, 700 KB',
+  details: 'PDF, 1 page, 660 KB',
 };

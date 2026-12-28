@@ -67,9 +67,32 @@ const config = {
       },
     ],
     // Where materials donations go, shown on the Donate Materials page.
-    donationHub: {town: 'Glastonbury', email: 'glastonbury@ctcatshelters.org'},
-    // Amazon wish list link, shown on the Donate Materials page.
-    amazonWishlistUrl: 'https://www.amazon.com/hz/wishlist/ls/38E2ET674BAAD?ref_=wl_share',
+    // The page sorts these alphabetically by town.
+    //   town:    the hub's name (the card heading and button label)
+    //   email:   where donation messages go
+    //   dropOff: shown on the card after "Drop off donations near"
+    //   mapUrl:  Google Maps link for the drop-off area
+    //   wishlistUrl: Amazon wishlist that ships to this hub
+    donationHubs: [
+      {
+        town: 'Glastonbury',
+        email: 'glastonbury@ctcatshelters.org',
+        dropOff: 'Rte 2 x Rte 3',
+        mapUrl:
+          'https://www.google.com/maps/place/Staples/@41.7237867,-72.6207976,16z/data=!4m9!1m2!2m1!1s2+CT-3,+Glastonbury,+CT!3m5!1s0x89e6522caaf8c741:0x67fb09b27176e393!8m2!3d41.7256886!4d-72.6171067!16s%2Fg%2F1tkc7q2x',
+        wishlistUrl:
+          'https://www.amazon.com/hz/wishlist/ls/38E2ET674BAAD?ref_=wl_share',
+      },
+      {
+        town: 'Litchfield',
+        email: 'ctrescuecollection@gmail.com',
+        dropOff: 'Rte 63 x Rte 109',
+        mapUrl:
+          'https://www.google.com/maps/place/CT-109+%26+CT-63,+Morris,+CT+06763/@41.6881702,-73.1828144,17z/data=!3m1!4b1!4m6!3m5!1s0x89e794071107ce43:0xa90e7e9f3db4e63d!8m2!3d41.6881662!4d-73.1802395!16s%2Fg%2F11gdsd0lgh',
+        wishlistUrl:
+          'https://www.amazon.com/hz/wishlist/ls/1CCHQ2DESJDXP?ref_=wl_share',
+      },
+    ],
   },
 
   i18n: {
