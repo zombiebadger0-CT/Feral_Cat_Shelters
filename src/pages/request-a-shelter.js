@@ -2,7 +2,11 @@ import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {LinkButton, CopyableEmail} from '@site/src/components/ContactOptions';
+import PdfPreview from '@site/src/components/PdfPreview';
+import {SHELTER_SETUP} from '@site/src/data/files';
 import styles from './request-a-shelter.module.css';
+// Same two-column layout as the Donate materials page.
+import layout from './donate-materials.module.css';
 
 const SUBJECT = 'Shelter request';
 
@@ -52,36 +56,54 @@ export default function RequestAShelter() {
       description="Request a free winter shelter for the outdoor cats you care for in Connecticut. Find your nearest pickup hub.">
       <main className={styles.page}>
         <div className="container">
-          <div className={styles.wrapper}>
-            <Heading as="h1">Request a shelter</Heading>
-            <p className={styles.lead}>
-              Our shelters are built and handed out by local volunteers at
-              pickup locations. To request 1–5 shelters, message your nearest
-              hub and we will arrange a day and time for pickup.
-            </p>
-
-            <section className={styles.card}>
-              <Heading as="h2">When emailing us, please include:</Heading>
-              <ul>
-                <li>Your location</li>
-                <li>Number of shelters requesting (up to 5)</li>
-                <li>What day and time you’d like to pick up</li>
-              </ul>
-              <p className={styles.note}>
-                Please note it may be possible for us to arrange a meeting
-                halfway or a drop-off, but we are just volunteers ourselves and
-                cannot guarantee that service.
+          <div className={layout.layout}>
+            <div className={layout.intro}>
+              <Heading as="h1">Request a shelter</Heading>
+              <p className={styles.lead}>
+                Our shelters are built and handed out by local volunteers at
+                pickup locations. To request 1–5 shelters, message your nearest
+                hub and we will arrange a day and time for pickup.
               </p>
+            </div>
+
+            <section
+              className={layout.flyer}
+              aria-labelledby={SHELTER_SETUP.id}>
+              <PdfPreview file={SHELTER_SETUP} compact>
+                <Heading as="h2" id={SHELTER_SETUP.id}>
+                  {SHELTER_SETUP.title}
+                </Heading>
+                <p className={layout.flyerNote}>
+                  How to set up your shelter once you have it. Print it or
+                  share it.
+                </p>
+              </PdfPreview>
             </section>
 
-            <section className={styles.card}>
-              <Heading as="h2">Find your nearest pickup hub</Heading>
-              <ul className={styles.hubs}>
-                {hubs.map((hub) => (
-                  <HubCard key={hub.town} {...hub} />
-                ))}
-              </ul>
-            </section>
+            <div className={layout.main}>
+              <section className={styles.card}>
+                <Heading as="h2">When emailing us, please include:</Heading>
+                <ul>
+                  <li>Your location</li>
+                  <li>Number of shelters requesting (up to 5)</li>
+                  <li>What day and time you’d like to pick up</li>
+                </ul>
+                <p className={styles.note}>
+                  Please note it may be possible for us to arrange a meeting
+                  halfway or a drop-off, but we are just volunteers ourselves and
+                  cannot guarantee that service.
+                </p>
+              </section>
+
+              <section className={styles.card}>
+                <Heading as="h2">Find your nearest pickup hub</Heading>
+                <ul className={styles.hubs}>
+                  {hubs.map((hub) => (
+                    <HubCard key={hub.town} {...hub} />
+                  ))}
+                </ul>
+              </section>
+            </div>
           </div>
         </div>
       </main>

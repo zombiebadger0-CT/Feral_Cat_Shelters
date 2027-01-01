@@ -41,7 +41,7 @@ For details on each check, see [Pull request checks](#pull-request-checks).
 | Service | How this project uses it |
 |---|---|
 | Amazon wish list | Lets people buy shelter materials to donate. Linked from the Donate Materials page. |
-| PDF files in `static/files/` | The shelter setup guide and the donation flyer, linked from the Download Instructions page. |
+| PDF files in `static/files/` | The shelter setup guide and the donation flyer, linked from the Download Instructions page. The setup guide is also on the Request a Shelter page, and the flyer is also on the Donate Materials page. |
 
 ## Local development
 
