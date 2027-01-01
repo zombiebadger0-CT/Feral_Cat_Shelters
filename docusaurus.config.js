@@ -8,8 +8,6 @@ const HUB_MAPS = {
     'https://www.google.com/maps/place/Staples/@41.7237867,-72.6207976,16z/data=!4m9!1m2!2m1!1s2+CT-3,+Glastonbury,+CT!3m5!1s0x89e6522caaf8c741:0x67fb09b27176e393!8m2!3d41.7256886!4d-72.6171067!16s%2Fg%2F1tkc7q2x',
   litchfield:
     'https://www.google.com/maps/place/CT-109+%26+CT-63,+Morris,+CT+06763/@41.6881702,-73.1828144,17z/data=!3m1!4b1!4m6!3m5!1s0x89e794071107ce43:0xa90e7e9f3db4e63d!8m2!3d41.6881662!4d-73.1802395!16s%2Fg%2F11gdsd0lgh',
-  terryville:
-    'https://www.google.com/maps/place/US-6+%26+CT-72,+Plymouth,+CT+06786/@41.6791121,-73.0034206,17z/data=!4m15!1m8!3m7!1s0x89e7bc0f1799f667:0x86fd6e11726995b!2sUS-6+%26+CT-72,+Plymouth,+CT+06786!3b1!8m2!3d41.6791081!4d-73.0008403!16s%2Fg%2F11f3b8stnr!3m5!1s0x89e7bc0f1799f667:0x86fd6e11726995b!8m2!3d41.6791081!4d-73.0008403!16s%2Fg%2F11f3b8stnr',
 };
 
 /** @type {import('@docusaurus/types').Config} */
@@ -58,21 +56,14 @@ const config = {
     // The page sorts these alphabetically by town.
     // To add a hub, copy one entry and change it:
     //   town:     the hub's town (the card heading)
-    //   pickup:   a rough landmark shown on the card after "Pickup near", e.g. 'Rte 6 x Rte 72'.
+    //   pickup:   a rough landmark shown on the card after "Pickup near", e.g. 'Rte 2 x Rte 3'.
     //   mapUrl:   Google Maps link for the pickup area (add it to HUB_MAPS at the top)
-    //   serves: towns this hub covers, e.g. ['Bristol', 'Plainville', 'Southington'].
+    //   serves: towns this hub covers, e.g. ['Glastonbury', 'Hebron'].
     //           Leave empty [] to hide the "Serves" line.
     //   email:  the hub's address, named for the town, not the volunteer.
     //           Leave '' to show a greyed-out "coming soon" button.
     // Don't add volunteers' names here: this file is public on GitHub.
     hubs: [
-      {
-        town: 'Terryville',
-        pickup: 'Rte 6 x Rte 72',
-        mapUrl: HUB_MAPS.terryville,
-        serves: [],
-        email: 'terryville@ctcatshelters.org',
-      },
       {
         town: 'Glastonbury',
         pickup: 'Rte 2 x Rte 3',
