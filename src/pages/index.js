@@ -28,7 +28,7 @@ function HomepageHeader() {
 const highlights = [
   {
     title: 'Request a shelter',
-    body: 'Caring for a colony or an outdoor cat? Request a shelter! We have pickup locations in Glastonbury, Litchfield, and Terryville.',
+    body: 'Caring for a colony or an outdoor cat? Request a shelter! We have pickup locations in Glastonbury and Litchfield.',
     to: '/request-a-shelter',
     cta: 'Request a shelter →',
   },
